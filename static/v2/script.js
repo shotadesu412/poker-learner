@@ -255,7 +255,7 @@ async function startHand() {
         currentState = await GameApi.startHand(isSpotMode && spotHands === 'range', isSpotMode ? spotPosition : '');
         updateUI();
 
-        // 30ハンドごとに自動でインタースティシャル広告
+        // 20ハンドごとに自動でインタースティシャル広告（2026/11/28 shota 指定。以前は30）
         maybeShowHandAd();
 
         // Render CPU's first action if they act before the player preflop
@@ -1129,7 +1129,7 @@ function closeRangeModal() {
 // 広告システム
 // ============================================
 const AD_COACH_INTERVAL = 3;    // 無料で使えるAIコーチ回数（これを超えたらゲート）
-const AD_HAND_INTERVAL = 30;    // 30ハンドごとに自動インタースティシャル広告
+const AD_HAND_INTERVAL = 20;    // 20ハンドごとに自動インタースティシャル広告（2026/11/28〜。以前は30）
 // 残りの無料回数は端末に保存する（2026/11/18〜）。以前はメモリだけで、ページの読み込み直し（分析ページから戻る・
 // アプリを開き直す）で3回に戻っていた。AIコーチは API 費用がかかるので、使い切ったら広告を見るか加入するまで戻らない
 const COACH_FREE_KEY = "poker_coach_free_left";
@@ -1184,7 +1184,7 @@ function showRewardedAd() {
     });
 }
 
-// --- インタースティシャル広告（30ハンドごとに自動表示） ---
+// --- インタースティシャル広告（20ハンドごとに自動表示） ---
 function showInterstitialAd() {
     try {
         window.webkit.messageHandlers.showInterstitialAd.postMessage({});

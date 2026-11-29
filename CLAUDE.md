@@ -148,6 +148,7 @@
     Bug fixes and stability improvements
 
 ### 後回し（急がない）
+- **2027年4月から App Store への提出は Xcode 27（iOS 27 SDK）以上が必須**（1.0.9 のアップロード時の警告。1.0.9 は iOS 26.5 SDK）。それ以降のバージョンは Xcode を上げてからアーカイブする。GoogleMobileAds / UserMessagingPlatform の dSYM が無いという警告は毎回出るが無害
 - Render の Account Settings → SSH Public Keys から `shota-mac` を削除（もう使わない）
 - dev-dashboard: ASC の「App Sessions」「Installation and Deletion」レポートを取り込む（端末計算に移ってから利用状況が見えないため）
 - 評価ロジック監査の残り（#2 CPU のポストフロップ透視、#3 平均損失の見直し）: MIGRATION_NOTES.md
@@ -163,7 +164,7 @@
    - **無料の残り回数は端末（localStorage `poker_coach_free_left`）に保存**（2026/11/18〜）。以前はメモリだけで、読み込み直しや
      アプリの開き直しで3回に戻っていた（API 費用がかかるため shota 指定で修正）。回答を取れなかったとき（通信エラー・サーバーの
      `error: true`）は1回分戻す。同じハンドの相談を開き直すだけでは減らない
-3. **インタースティシャル広告**: 30ハンドごとに自動表示（プレミアムは免除）
+3. **インタースティシャル広告**: 20ハンドごとに自動表示（プレミアムは免除。2026/11/28 に30から変更。数えるのはメモリだけなので、アプリを開き直すと0から）
 
 ### 確定済みポリシー（覆す場合はユーザーに確認）
 - **広告はフェイルクローズ**: 広告を用意できなかったら「読み込めませんでした」と
@@ -176,7 +177,7 @@
   バグの修正、2026/7/15）
 - **広告は表示直前ロード**: 起動時プリロードは廃止（リクエストに対する表示率が
   ~20% まで落ちていた）。リワードはコーチ制限モーダルが開いた時点、
-  インタースティシャルは25ハンド目に `prepare*` メッセージでロード（2026/7/21, v1.0.7）
+  インタースティシャルは表示の5ハンド前に `prepare*` メッセージでロード（2026/7/21, v1.0.7）
 
 ## 計算ロジックのJS移植（2026/9/27〜11/15 完了）
 
@@ -443,7 +444,7 @@ poker-learner/
 1. 変更をコミットして `git push origin main`
 2. Render が自動デプロイ（数分。無料/Starterプランでコールドスタートあり）
 3. **静的アセットを変えたら必ずキャッシュバスティングの ?v= を上げる**
-   現在値: `style.css?v=17`（v2 も同じ番号。v2 だけの tabs.css?v=16・v2/script.js?v=16） / `script.js?v=39` / `home.js?v=7` / `home.css?v=10` /
+   現在値: `style.css?v=17`（v2 も同じ番号。v2 だけの tabs.css?v=16・v2/script.js?v=17） / `script.js?v=39` / `home.js?v=7` / `home.css?v=10` /
    `stats.css?v=8` / `stats.js?v=9` / `i18n.js?v=24` / `game_api.js?v=28`（index.html, home.html, stats.html 内）
    `static/poker/*.js` と `ranges.json` / `messages.json` は `game_api.js` の `POKER_JS_VERSION`（現在 26）で一括管理
    **i18n.js は3ページ全部で読み込んでいるので、上げるときは3ファイルとも直すこと**
@@ -451,7 +452,7 @@ poker-learner/
 
 ### iOS アプリ
 - バージョンは pbxproj の `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION`（2箇所ずつ）。
-  **公開中: 1.0.7 (13)**（2026/9/27 shota 確認）。**pbxproj は次回提出用の 1.0.8 (14)**（レビュー依頼、alert/confirm の表示。2026/11/15 アーカイブ）
+  **公開中: 1.0.8 (14)**（2026/11/16 公開。新機能の文は「軽微な改善」）。**pbxproj は次回提出用の 1.0.9 (15)**（縦向き固定。iPad は UIRequiresFullScreen のまま縦2方向。2026/11/26 アーカイブ。ストアの名前・サブタイトル・スクショもこの提出で変える）
   （Organizer に残っている `1.0.8 (13)`(8/14) は誤って作った未提出のもの。使わない）
 - `ITSAppUsesNonExemptEncryption = false` を Info.plist に設定済み
   （HTTPSのみで独自暗号化なし → 免除。提出のたびの質問が出なくなる）
