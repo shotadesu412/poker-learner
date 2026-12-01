@@ -384,7 +384,7 @@ poker-learner/
 ## API ルート（app.py）
 
 - `GET /` ホーム, `GET /play` ゲーム, `GET /stats` 分析, `GET /app-ads.txt`
-- `POST /api/ai_coach` OpenAI 呼び出し（モデル: **`gpt-6-luna`**, 2026/11/21〜。それ以前は `gpt-5.6-luna`。切り戻しは Render の環境変数 `COACH_MODEL`）
+- `POST /api/ai_coach` OpenAI 呼び出し。**画面・ストアでの呼び名は「AIハンドレビュー」**（2026/12/1 shota 指定で「AIコーチ」から変更。コード・キー名・プロンプトの役は coach のまま）（モデル: **`gpt-6-luna`**, 2026/11/21〜。それ以前は `gpt-5.6-luna`。切り戻しは Render の環境変数 `COACH_MODEL`）
   - 設定は app.py 冒頭の `COACH_MODEL` / `COACH_REASONING_EFFORT` / `COACH_MAX_TOKENS`。
     いずれも同名の環境変数で上書き可（Renderの環境変数だけで再デプロイなしに切戻せる）
   - 必須項目 `state`（端末エンジンのハンド状態）。相談履歴はサーバーに保存せず、`hand_context` を返して端末に保存させる
@@ -444,8 +444,8 @@ poker-learner/
 1. 変更をコミットして `git push origin main`
 2. Render が自動デプロイ（数分。無料/Starterプランでコールドスタートあり）
 3. **静的アセットを変えたら必ずキャッシュバスティングの ?v= を上げる**
-   現在値: `style.css?v=17`（v2 も同じ番号。v2 だけの tabs.css?v=16・v2/script.js?v=17） / `script.js?v=39` / `home.js?v=7` / `home.css?v=10` /
-   `stats.css?v=8` / `stats.js?v=9` / `i18n.js?v=24` / `game_api.js?v=28`（index.html, home.html, stats.html 内）
+   現在値: `style.css?v=17`（v2 も同じ番号。v2 だけの tabs.css?v=16・v2/script.js?v=17・v2/stats.js?v=3） / `script.js?v=39` / `home.js?v=7` / `home.css?v=10` /
+   `stats.css?v=8` / `stats.js?v=9` / `i18n.js?v=25` / `game_api.js?v=28`（index.html, home.html, stats.html 内）
    `static/poker/*.js` と `ranges.json` / `messages.json` は `game_api.js` の `POKER_JS_VERSION`（現在 26）で一括管理
    **i18n.js は3ページ全部で読み込んでいるので、上げるときは3ファイルとも直すこと**
 4. 反映確認: `curl -s "https://poker-learner.onrender.com/static/script.js?v=NN" | grep 目印`

@@ -61,13 +61,13 @@ _SERVER_MESSAGES = {
         "en": "Error: the OpenAI API key is not configured. Please check the environment variables.",
     },
     "api.coach.error": {
-        "ja": "コーチAPIでエラーが発生しました: {error}",
-        "en": "The coach API returned an error: {error}",
+        "ja": "AIハンドレビューでエラーが発生しました: {error}",
+        "en": "AI Hand Review returned an error: {error}",
     },
     # 思考トークンで上限を使い切り、本文が空で返ってきた場合
     "api.coach.empty": {
-        "ja": "コーチの回答を最後まで生成できませんでした。もう一度お試しください。",
-        "en": "The coach could not finish its answer. Please try again.",
+        "ja": "AIハンドレビューの回答を最後まで生成できませんでした。もう一度お試しください。",
+        "en": "AI Hand Review could not finish its answer. Please try again.",
     },
     # AIコーチのコンテキスト見出しと system prompt。
     # 書式ルールは frontend の formatCoachText() が解釈する記法に合わせている

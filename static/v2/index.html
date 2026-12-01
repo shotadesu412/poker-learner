@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="/static/style.css?v=17">
     <link rel="stylesheet" href="/static/v2/stats.css?v=1">
     <link rel="stylesheet" href="/static/v2/tabs.css?v=16">
-    <script src="/static/i18n.js?v=24"></script>
+    <script src="/static/i18n.js?v=25"></script>
 </head>
 
 <body data-page="app">
@@ -241,7 +241,7 @@
         <div class="action-area hidden" id="restart-area">
             <button class="action-btn btn-primary full-width" onclick="startHand()" data-i18n="game.next_hand">次のハンドへ (Next Hand)</button>
             <button class="action-btn btn-secondary full-width" id="btn-ai-coach" onclick="requestCoachExplanation()"
-                style="margin-top: 10px;" data-i18n="game.ask_coach">AIコーチに相談する</button>
+                style="margin-top: 10px;" data-i18n="game.ask_coach">AIハンドレビュー</button>
         </div>
     </main>
 
@@ -250,7 +250,7 @@
         <header class="stats-header"><h1 data-i18n="tab.review">振り返り</h1></header>
         <div class="rv-tabs">
             <button class="rv-tab active" data-rv="hands" onclick="showReview('hands')" data-i18n="stats.section.hand_history">ハンド履歴</button>
-            <button class="rv-tab" data-rv="coach" onclick="showReview('coach')" data-i18n="review.coach">AIコーチ</button>
+            <button class="rv-tab" data-rv="coach" onclick="showReview('coach')" data-i18n="review.coach">AIハンドレビュー</button>
         </div>
         <div class="stats-container">
             <!-- ハンド履歴（有料） -->
@@ -503,7 +503,7 @@
     <!-- AI Coach Chat Area -->
     <div id="ai-coach-area" class="ai-coach-area hidden">
         <div class="coach-header">
-            <span data-i18n="coach.title">AI ポーカーコーチ</span>
+            <span data-i18n="coach.title">AIハンドレビュー</span>
             <button class="close-btn" onclick="closeCoachArea()">✕</button>
         </div>
         <div id="coach-chat-history" class="coach-chat-history"></div>
@@ -595,7 +595,7 @@
                 </div>
                 <ul class="purchase-features">
                     <li data-i18n="purchase.feature.no_ads">広告なし</li>
-                    <li data-i18n="purchase.feature.unlimited_coach">AIコーチ無制限</li>
+                    <li data-i18n="purchase.feature.unlimited_coach">AIハンドレビュー無制限</li>
                     <li data-i18n="purchase.feature.position_stats">ポジション別詳細統計</li>
                     <li data-i18n="purchase.feature.leaks">よくあるミス分析（リーク）</li>
                     <li data-i18n="purchase.feature.hand_history">ハンド履歴（直近30件）</li>
@@ -627,7 +627,7 @@
     <div id="coach-limit-modal" class="ad-modal-overlay hidden" onclick="closeCoachLimitModal()">
         <div class="coach-limit-content" onclick="event.stopPropagation()">
             <div class="coach-limit-header">
-                <span data-i18n="coach.limit_title">AIコーチ</span>
+                <span data-i18n="coach.limit_title">AIハンドレビュー</span>
                 <button onclick="closeCoachLimitModal()" class="purchase-close-btn">✕</button>
             </div>
             <div class="coach-limit-body">
@@ -644,7 +644,7 @@
         <button onclick="location.reload()" data-i18n="engine.retry" style="padding:10px 24px;">再読み込み</button>
     </div>
     <script src="/static/game_api.js?v=28"></script>
-    <script src="/static/v2/stats.js?v=2"></script>
+    <script src="/static/v2/stats.js?v=3"></script>
     <script src="/static/v2/script.js?v=17"></script>
     <script src="/static/v2/panels.js?v=4"></script>
 </body>

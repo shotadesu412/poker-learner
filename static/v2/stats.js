@@ -55,7 +55,7 @@ function devHandText(h) {
         lines.push(`[${a.street}] ${who(a)} ${a.action}${amt}${a.evaluation ? " " + a.evaluation : ""}`);
         if (a.reason) lines.push("  解説: " + a.reason.replace(/\n/g, " / "));
     });
-    (h.coach || []).forEach(c => { lines.push("【AIコーチ】"); lines.push(c); });
+    (h.coach || []).forEach(c => { lines.push("【AIハンドレビュー】"); lines.push(c); });
     return lines.join("\n");
 }
 async function devCopyHand(i) {
@@ -409,7 +409,7 @@ function renderHandHistoryPage() {
         }).join("");
         const devHtml = dev ? `<div class="hh-dev">
                 ${h.cpu_pos ? `<div class="hh-detail-row"><span class="hh-detail-label">CPU</span>${escapeHtml(h.cpu_pos)}</div>` : ""}
-                ${(h.coach || []).map(c => `<div class="hh-dev-reason">【AIコーチ】<br>${escapeHtml(c).replace(/\n/g, "<br>")}</div>`).join("")}
+                ${(h.coach || []).map(c => `<div class="hh-dev-reason">【AIハンドレビュー】<br>${escapeHtml(c).replace(/\n/g, "<br>")}</div>`).join("")}
                 <button class="hh-dev-copy" onclick="devCopyHand(${i})">${t("dev.copy_hand")}</button>
                 <span id="dev-copy-msg-${i}" class="hh-dev-msg"></span>
                 <textarea id="dev-copy-text-${i}" class="hh-dev-text" readonly style="display:none"></textarea>
